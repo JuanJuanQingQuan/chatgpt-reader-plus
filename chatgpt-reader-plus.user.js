@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         ChatGPT Reader Plus
 // @namespace    https://github.com/JuanJuanQingQuan/chatgpt-reader-plus
-// @version      1.8.1
+// @version      1.8.2
 // @description  Unofficial ChatGPT reading enhancement: wide layout, conversation and Space outlines, draggable panel.
 // @description:zh-CN  非官方 ChatGPT 阅读增强：宽屏阅读、会话与资料空间目录、悬浮拖拽。
 // @author       JuanJuanQingQuan
@@ -292,6 +292,8 @@
                 current.questionRoot.contains(el) ||
                 el.closest('nav,aside,header,footer,pre,code,[role="dialog"]')) continue;
             if (!el.closest('.BQZwFn7g,[data-markdown-text-style="assistant-message"],[data-message-author-role="assistant"]')) continue;
+            const card = el.closest('[data-d-component="card"]');
+            if (card && el.closest('[data-dil-response]')?.contains(card)) continue;
             const text = normalize(el.textContent);
             if (text) current.headings.push({
                 el, text, level: Number(el.tagName.slice(1)) ||
@@ -620,5 +622,5 @@
 
     setOpen(opened);
     scan();
-    console.info('[ChatGPT Reader Plus] v1.8.1 已启动');
+    console.info('[ChatGPT Reader Plus] v1.8.2 已启动');
 })();
